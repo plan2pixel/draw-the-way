@@ -1,0 +1,21 @@
+{
+  "name": "draw-the-way",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Draw lines that turn into ramps and roll the ball into the cup. Made for Tinkerbin.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/matter-js": "^0.20.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "matter-js": "^0.20.0"
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f1e7" />
+    <meta name="description" content="Draw lines that turn into ramps and roll the ball into the cup. A physics puzzle for phone and desktop." />
+    <title>Draw the Way</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Puzzle board. Draw lines with your finger or mouse."></canvas>
+
+    <div id="hud" class="hud" hidden>
+      <div class="hud-left">
+        <div class="score" id="hud-level">Level 1</div>
+        <div class="hud-sub"><span id="hud-name"></span><span id="hud-tries"></span></div>
+      </div>
+      <div class="hud-right">
+        <button class="icon-btn" id="btn-mute" aria-label="Sound on or off">🔊</button>
+        <button class="icon-btn" id="btn-pause" aria-label="Pause">❚❚</button>
+      </div>
+    </div>
+
+    <div id="toolbar" class="toolbar" hidden>
+      <button class="btn" id="btn-undo">↶ Undo</button>
+      <button class="btn" id="btn-clear">Clear</button>
+      <div class="ink-wrap"><span>Ink</span><div class="ink"><i id="ink-bar"></i></div></div>
+      <button class="btn primary" id="btn-go">Go ▶</button>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <section id="screen-start" class="screen">
+      <div class="card">
+        <div class="pencil" aria-hidden="true">✏️</div>
+        <h1>Draw the Way</h1>
+        <p class="lead">Draw lines with your finger or mouse. Press Go, and they become solid ramps. Roll the ball into the cup.</p>
+        <div class="levels" id="levels"></div>
+        <button class="btn primary big" id="btn-start">Play</button>
+        <p class="hint">Use less ink for more stars. <span class="best" id="start-best"></span></p>
+      </div>
+    </section>
+
+    <section id="screen-win" class="screen" hidden>
+      <div class="card small">
+        <h2 id="win-title">In the cup!</h2>
+        <div class="stars" id="win-stars" aria-label="Stars"></div>
+        <p class="lead" id="win-detail"></p>
+        <button class="btn primary big" id="btn-next">Next level</button>
+        <div class="row">
+          <button class="btn" id="btn-replay">Play again</button>
+          <button class="btn" id="btn-levels">Levels</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen" hidden>
+      <div class="card small">
+        <h2>Paused</h2>
+        <p class="lead" id="pause-stats"></p>
+        <button class="btn primary big" id="btn-resume">Resume</button>
+        <div class="row">
+          <button class="btn" id="btn-restart">Restart level</button>
+          <button class="btn" id="btn-end">End session</button>
+        </div>
+        <button class="btn ghost" id="btn-pause-menu">Levels</button>
+      </div>
+    </section>
+
+    <section id="screen-over" class="screen" hidden>
+      <div class="card">
+        <h2>Session summary</h2>
+        <div class="final" id="over-score">0 ★</div>
+        <dl class="stats" id="over-stats"></dl>
+        <button class="btn primary big" id="btn-again">Keep playing</button>
+        <button class="btn ghost" id="btn-menu">Levels</button>
+      </div>
+    </section>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
